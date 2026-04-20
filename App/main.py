@@ -14,11 +14,16 @@ try:
         url = "http://host.docker.internal:11434/api/generate"
         
         prompt = f"""
-        Analizza questo profilo di rischio credito:
+        Analizza il profilo di rischio credito basandoti esclusivamente sui dati forniti.
         Dati cliente: {dati_cliente.to_dict()}
+        Stato della pratica: {dati_cliente['loan_status']}
         
-        Spiega brevemente perché il mutuo è stato approvato o rifiutato (Stato: {dati_cliente['loan_status']}).
-        Fornisci una risposta in italiano.
+        Procedi passo dopo passo:
+        1. Analizza i dati finanziari chiave (reddito, durata del lavoro, debiti esistenti).
+        2. Valuta il merito creditizio in relazione allo stato della pratica (Approvato/Rifiutato).
+        3. Identifica la causa principale che ha determinato il risultato basandoti sui numeri.
+        4. Infine, scrivi una breve spiegazione professionale in italiano per il cliente.
+        Rispondi seguendo questo ragionamento logico.
         """
         
         payload = {
