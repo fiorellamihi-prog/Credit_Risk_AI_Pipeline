@@ -1,0 +1,5 @@
+pandas
+openpyxl
+crewai
+langchain-community
+openpyxl
